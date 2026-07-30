@@ -1,0 +1,12 @@
+Epoch: 50, PSNR: 23.6729, best_epoch: 50, Best_PSNR: 23.6729
+Epoch: 100, PSNR: 26.5653, best_epoch: 100, Best_PSNR: 26.5653
+Epoch: 150, PSNR: 26.5948, best_epoch: 150, Best_PSNR: 26.5948
+Epoch: 200, PSNR: 26.2063, best_epoch: 150, Best_PSNR: 26.5948
+Epoch: 250, PSNR: 27.1847, best_epoch: 250, Best_PSNR: 27.1847
+Epoch: 300, PSNR: 26.5243, best_epoch: 250, Best_PSNR: 27.1847
+Epoch: 350, PSNR: 27.3373, best_epoch: 350, Best_PSNR: 27.3373
+Epoch: 400, PSNR: 27.6926, best_epoch: 400, Best_PSNR: 27.6926
+Epoch: 450, PSNR: 27.5293, best_epoch: 400, Best_PSNR: 27.6926
+Epoch: 500, PSNR: 27.5366, best_epoch: 400, Best_PSNR: 27.6926
+Epoch: 550, PSNR: 27.7066, best_epoch: 550, Best_PSNR: 27.7066
+Epoch: 600, PSNR: 27.5719, best_epoch: 600, Best_PSNR: 27.5719
