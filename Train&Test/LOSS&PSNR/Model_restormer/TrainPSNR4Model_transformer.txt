@@ -1,7 +1,0 @@
-Epoch: 10, PSNR: 25.1177, best_epoch: 10, Best_PSNR: 25.1177
-Epoch: 100, PSNR: 29.7204, best_epoch: 100, Best_PSNR: 29.7204
-Epoch: 200, PSNR: 30.4700, best_epoch: 200, Best_PSNR: 30.4700
-Epoch: 300, PSNR: 30.5260, best_epoch: 300, Best_PSNR: 30.5260
-Epoch: 400, PSNR: 30.8124, best_epoch: 400, Best_PSNR: 30.8124
-Epoch: 500, PSNR: 30.8052, best_epoch: 400, Best_PSNR: 30.8124
-Epoch: 600, PSNR: 30.7741, best_epoch: 400, Best_PSNR: 30.8124

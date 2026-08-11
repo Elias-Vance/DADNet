@@ -6,7 +6,7 @@ import torch
 from torch.utils.data import DataLoader
 import utils
 from data_RGB import get_test_data
-from Model.DADNet import HPCNet as mfdnet
+from Model.DADNet import HPCNet as dadnet
 import numpy as np
 
 parser = argparse.ArgumentParser(description='Image Deraining using MPRNet')
@@ -23,7 +23,7 @@ args = parser.parse_args()
 os.environ["CUDA_DEVICE_ORDER"] = "PCI_BUS_ID"
 os.environ["CUDA_VISIBLE_DEVICES"] = args.gpus
 
-model_restoration = mfdnet()
+model_restoration = dadnet()
 utils.load_checkpoint(model_restoration, args.weights)
 print("===>Testing using weights: ", args.weights)
 

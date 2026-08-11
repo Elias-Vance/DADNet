@@ -16,7 +16,7 @@ OPTIM:
 TRAINING:
   VAL_AFTER_EVERY: 10
   RESUME: False
-  TRAIN_PS: 128    #224
+  TRAIN_PS: 128
   VAL_PS: 64
   TRAIN_DIR: '../DataSets/train/TrainL4ModelL'       # path to training data
   VAL_DIR: '../DataSets/test/Rain100L4ModelCM'   # path to validation data

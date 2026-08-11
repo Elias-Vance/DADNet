@@ -12,12 +12,10 @@ import time
 import numpy as np
 import utils
 from data_RGB import get_training_data, get_validation_data
-from Model.MFDNet_transformer import HPCNet as mfdnet
+from Model.DADNet import HPCNet as dadnet
 import losses
 from tqdm import tqdm
-from losses_advanced import CombinedLoss
 from torch.optim.lr_scheduler import LambdaLR
-import warnings
 
 if __name__ == "__main__":
     opt = Config('training.yml')
@@ -46,13 +44,13 @@ if __name__ == "__main__":
     val_dir = opt.TRAINING.VAL_DIR
 
     # Model
-    model_restoration = mfdnet()
+    model_restoration = dadnet()
     model_restoration.cuda()
 
     device_ids = [i for i in range(torch.cuda.device_count())]
     if torch.cuda.device_count() > 0:
         print("\n\nLet's use", torch.cuda.device_count(), "GPUs!\n\n")
-    # 优化器：替换Adam为AdamW（带正确的权重衰减）
+    # 优化器：替换Adam为AdamW
     new_lr = opt.OPTIM.LR_INITIAL # 从yml文件里面获取初始学习率
 
     #optimizer = optim.Adam(model_restoration.parameters(), lr=new_lr, betas=(0.9, 0.999), eps=1e-8)
@@ -61,7 +59,7 @@ if __name__ == "__main__":
         lr=new_lr,
         betas=(0.9, 0.999),
         eps=1e-8,
-        weight_decay=1e-4  # 关键：防止过拟合，MFDNet最优值
+        weight_decay=1e-4  # 防止过拟合
     )
     # 学习率调度器：5轮线性预热 + 余弦退火
     num_epochs = opt.OPTIM.NUM_EPOCHS  # training.yml中设置为250
@@ -99,7 +97,6 @@ if __name__ == "__main__":
         model_restoration = nn.DataParallel(model_restoration, device_ids=device_ids)
 
     # Loss
-    criterion = CombinedLoss()
     criterion_char = losses.CharbonnierLoss()
     criterion_edge = losses.EdgeLoss()
     criterion_SSIM = SSIM()
