@@ -5,7 +5,7 @@ from Model.DADNet import HPCNet as net
 device = "cuda"
 model1 = net()
 model=model1.to(device).eval()
-dummy_input = torch.randn(1, 3, 512, 512).to(device)
+dummy_input = torch.randn(1, 3, 128, 128).to(device)
 
 # 统计params、FLOPs
 flops, params = profile(model, inputs=(dummy_input,), verbose=False)
